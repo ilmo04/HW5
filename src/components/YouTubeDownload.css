@@ -1,0 +1,265 @@
+.yt-download-page {
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(145deg, rgba(15, 15, 35, 0.98) 0%, rgba(30, 30, 60, 0.95) 100%);
+}
+
+.yt-glass-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.yt-main-card {
+  max-width: 560px;
+}
+
+.yt-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 0.5rem;
+}
+
+.yt-subtitle {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.9rem;
+  margin: 0 0 1.5rem;
+}
+
+.yt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.yt-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.yt-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+}
+
+.yt-input:focus {
+  outline: none;
+  border-color: rgba(99, 102, 241, 0.6);
+}
+
+.yt-input-num {
+  max-width: 120px;
+}
+
+.yt-btn {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.yt-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.yt-btn-primary {
+  padding: 0.85rem 1.5rem;
+  background: rgba(99, 102, 241, 0.85);
+  border: 1px solid rgba(129, 140, 248, 0.4);
+  color: white;
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+}
+
+.yt-btn-primary:hover:not(:disabled) {
+  background: rgba(99, 102, 241, 1);
+}
+
+.yt-btn-secondary {
+  padding: 0.6rem 1.2rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.yt-btn-small {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.yt-error {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 10px;
+  color: #fca5a5;
+  font-size: 0.9rem;
+}
+
+.yt-progress-section {
+  margin-top: 1.5rem;
+}
+
+.yt-progress-bar-wrap {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.yt-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #818cf8);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.yt-estimate {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.yt-estimate strong {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.yt-status-text {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.yt-progress-pct {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.yt-done {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  border-radius: 12px;
+}
+
+.yt-done-msg {
+  margin: 0 0 0.75rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.yt-download-success {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: 12px;
+}
+
+.yt-download-success-msg {
+  margin: 0 0 0.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.9rem;
+}
+
+.yt-btn-link {
+  background: transparent;
+  border: none;
+  color: #818cf8;
+  text-decoration: underline;
+  padding: 0.4rem 0;
+  font-size: 0.9rem;
+}
+
+.yt-btn-link:hover {
+  color: #a5b4fc;
+}
+
+.yt-card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 1rem;
+}
+
+.yt-datasets-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.yt-dataset-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 1rem;
+}
+
+.yt-dataset-item:last-child {
+  border-bottom: none;
+}
+
+.yt-dataset-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+.yt-dataset-actions .yt-download-success-msg {
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgba(34, 197, 94, 0.95);
+}
+
+.yt-dataset-actions .yt-error {
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.yt-dataset-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.yt-dataset-count {
+  font-weight: 600;
+  color: #fff;
+}
+
+.yt-dataset-link {
+  color: #818cf8;
+  text-decoration: none;
+}
+
+.yt-dataset-link:hover {
+  text-decoration: underline;
+}

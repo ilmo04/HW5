@@ -22,6 +22,11 @@
   overflow: hidden;
 }
 
+.chat-sidebar.sidebar-blocked {
+  pointer-events: none;
+  user-select: none;
+}
+
 .sidebar-top {
   padding: 1.4rem 1rem 1rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
@@ -116,6 +121,27 @@
 .sidebar-session-date {
   font-size: 0.685rem;
   color: rgba(255, 255, 255, 0.35);
+}
+
+.sidebar-session-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.chat-loaded-pill {
+  margin-left: 0;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
 }
 
 /* 3-dot menu */
@@ -235,6 +261,9 @@
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 
 .chat-header-title {
@@ -247,6 +276,21 @@
   overflow: hidden;
   text-overflow: ellipsis;
   letter-spacing: -0.01em;
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-fed-tag {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* Messages */
@@ -599,7 +643,8 @@
   background: rgba(255, 255, 255, 0.14);
 }
 
-.attach-btn:disabled {
+.attach-btn:disabled,
+.attach-btn-disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
@@ -726,6 +771,7 @@
 
 .csv-chip {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
   margin-bottom: 0.65rem;
@@ -773,6 +819,163 @@
 
 .csv-chip-remove:hover {
   color: #6ee7b7;
+}
+
+.chat-file-check {
+  font-size: 0.7rem;
+  color: rgba(110, 231, 183, 0.75);
+  white-space: nowrap;
+}
+
+.chat-json-error {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 10px;
+  font-size: 0.85rem;
+  color: #fca5a5;
+}
+
+/* ── Use last image (composer) ───────────────────────────────────────────── */
+
+.use-last-image-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.use-last-image-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+}
+
+.use-last-image-label input:disabled {
+  cursor: not-allowed;
+}
+
+.use-last-image-thumb-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.use-last-image-thumb {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.use-last-image-clear {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.use-last-image-clear:hover {
+  background: rgba(239, 68, 68, 0.9);
+}
+
+.use-last-image-hint {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ── Tool error bubble ──────────────────────────────────────────────────── */
+
+.tool-error-bubble {
+  margin: 0.5rem 0;
+  padding: 0.6rem 0.9rem;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 10px;
+  font-size: 0.88rem;
+  color: #fca5a5;
+}
+
+/* ── Prompt used (collapsible, for generateImageFromLastImage) ───────────── */
+
+.tool-result-image-wrap {
+  margin: 0.5rem 0;
+}
+
+.prompt-used-details {
+  margin-bottom: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.prompt-used-summary {
+  padding: 0.4rem 0.6rem;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  list-style: none;
+}
+
+.prompt-used-summary::-webkit-details-marker {
+  display: none;
+}
+
+.prompt-used-body {
+  padding: 0 0.6rem 0.6rem;
+}
+
+.prompt-used-section {
+  margin-top: 0.4rem;
+}
+
+.prompt-used-label {
+  display: block;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.25rem;
+}
+
+.prompt-used-text {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.prompt-copy-btn {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+}
+
+.prompt-copy-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
 }
 
 /* CSV badge on sent user messages */

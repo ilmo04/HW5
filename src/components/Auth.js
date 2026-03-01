@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { createUser, findUser } from '../services/mongoApi';
+import { createUser, findUser } from '../services/firebaseApi';
 import './Auth.css';
 
 export default function Auth({ onLogin }) {
@@ -7,6 +7,8 @@ export default function Auth({ onLogin }) {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -17,17 +19,29 @@ export default function Auth({ onLogin }) {
     try {
       const name = username.trim().toLowerCase();
       if (mode === 'create') {
-        await createUser(name, password, email.trim());
+        await createUser(name, password, email.trim(), firstName.trim(), lastName.trim());
         setError('');
         setMode('login');
         setPassword('');
         setEmail('');
+        setFirstName('');
+        setLastName('');
       } else {
         const user = await findUser(name, password);
         if (!user) throw new Error('User not found or invalid password');
-        onLogin(user.username);
+        onLogin(user);
       }
     } catch (err) {
+      const isConfigError =
+        err.code === 'auth/configuration-not-found' ||
+        err.message === 'FIREBASE_NOT_READY' ||
+        (err.message && err.message.includes('configuration-not-found'));
+      if (isConfigError) {
+        setError(
+          'Firebase Auth não está configurado. Abra o Firebase Console → Authentication → Sign-in method → ative "Email/Password" e salve. Depois reinicie o app (npm run client).'
+        );
+        return;
+      }
       try {
         const j = JSON.parse(err.message);
         setError(j.error || err.message);
@@ -47,6 +61,24 @@ export default function Auth({ onLogin }) {
           <p className="auth-subtitle">Yale · Modern</p>
         </div>
         <form onSubmit={handleSubmit} className="auth-form">
+          {mode === 'create' && (
+            <>
+              <input
+                type="text"
+                placeholder="First Name"
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
+                autoComplete="given-name"
+              />
+              <input
+                type="text"
+                placeholder="Last Name"
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
+                autoComplete="family-name"
+              />
+            </>
+          )}
           <input
             type="text"
             placeholder="Username"
@@ -61,7 +93,6 @@ export default function Auth({ onLogin }) {
               placeholder="Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              required
               autoComplete="email"
             />
           )}

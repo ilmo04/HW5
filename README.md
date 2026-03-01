@@ -1,13 +1,50 @@
-# Chat App
+# Chat App (Homework 5: YouTube AI Chat Assistant)
 
-A React chatbot with Gemini AI, web search, user auth, MongoDB persistence, and client-side data analysis. Glassmorphism UI with streaming responses, CSV upload, and code execution.
+A React chatbot with Gemini AI, web search, user auth, MongoDB persistence, YouTube channel download, and four chat tools (generateImage, plot_metric_vs_time, play_video, compute_stats_json). Glassmorphism UI with streaming responses, CSV/JSON upload, and code execution.
+
+## Ports & Running the App
+
+- **Frontend**: port **3000** (`npm run client` or `react-scripts start`)
+- **Backend**: port **3001** (`npm run server` or `node server/index.js`)
+
+**Two terminals (recommended):**
+
+```bash
+# Terminal 1 – Backend
+npm run server
+
+# Terminal 2 – Frontend
+npm run client
+```
+
+Then open **http://localhost:3000**. Or run both with `npm start`.
+
+## yt-dlp (YouTube Channel Download)
+
+The **YouTube Channel Download** tab uses **yt-dlp** on the server to fetch channel video metadata (no official YouTube API key). Install yt-dlp so the backend can run it:
+
+- **macOS**: `brew install yt-dlp`
+- **Windows**: `winget install yt-dlp` or download from [yt-dlp GitHub](https://github.com/yt-dlp/yt-dlp)
+- **Linux**: `sudo pip install yt-dlp` or `sudo apt install yt-dlp` (or see project docs)
+
+Ensure `yt-dlp` is on your PATH so `node` can spawn it.
+
+## How to test (e.g. Veritasium 10-video)
+
+1. Start backend and frontend (two terminals as above).
+2. Log in or create an account (use First Name / Last Name for personalization).
+3. Open the **YouTube Channel Download** tab.
+4. Enter a channel URL (e.g. `https://www.youtube.com/@veritasium`) and set **Max videos** to **10**.
+5. Click **Download Channel Data** and wait for the progress bar to finish.
+6. Click **Download JSON** to get the file, or go to the **Chat** tab and load the same dataset via drag-and-drop JSON.
+7. In Chat, ask e.g. “Plot views over time”, “Play the most viewed video”, “Compute stats for views”, or “Generate an image of a lightbulb”.
 
 ## How It Works
 
-- **Frontend (React)** – Login/create account, chat UI with streaming, drag-and-drop CSV/images, Recharts bar charts
-- **Backend (Express)** – REST API for users and sessions, connects to MongoDB
-- **AI (Gemini)** – Streaming chat, Google Search grounding, Python code execution, and function calling for client-side tools
-- **Storage (MongoDB)** – Users and chat sessions stored in `chatapp` database
+- **Frontend (React)** – Login/create account (First Name, Last Name), Chat tab + YouTube Channel Download tab; drag-and-drop CSV/JSON/images; tool result cards (Image, Chart, Video, Stats)
+- **Backend (Express)** – REST API for users, sessions, messages, YouTube download jobs (yt-dlp), uploads, image generation (Gemini)
+- **AI (Gemini)** – Streaming chat, Google Search, Python code execution, CSV tools, and YouTube tools (generateImage, plot_metric_vs_time, play_video, compute_stats_json)
+- **Storage (MongoDB)** – Users (with firstName, lastName), sessions, youtube_datasets, user_uploads
 
 ## API Keys & Environment Variables
 
@@ -16,10 +53,11 @@ Create a `.env` file in the project root with:
 | Variable | Required | Where used | Description |
 |----------|----------|------------|-------------|
 | `REACT_APP_GEMINI_API_KEY` | Yes | Frontend (baked in at build) | Google Gemini API key. Get one at [Google AI Studio](https://aistudio.google.com/apikey). |
-| `REACT_APP_MONGODB_URI` | Yes | Backend | MongoDB Atlas connection string. Format: `mongodb+srv://USER:PASSWORD@CLUSTER.mongodb.net/` |
-| `REACT_APP_API_URL` | Production only | Frontend (baked in at build) | Full URL of the backend, e.g. `https://your-backend.onrender.com`. Leave blank for local dev (proxy handles it). |
+| `REACT_APP_MONGODB_URI` or `MONGODB_URI` | Yes | **Backend only** | MongoDB Atlas connection string. Never expose DB credentials to the browser; the frontend only calls backend `/api` endpoints. |
+| `REACT_APP_API_URL` | Production only | Frontend (baked in at build) | Full URL of the backend, e.g. `https://your-backend.onrender.com`. Leave blank for local dev (proxy to 3001). |
+| `REACT_APP_GEMINI_API_KEY` or `GEMINI_API_KEY` | Yes (image gen) | Backend (image route) | Used server-side for generateImage; frontend uses REACT_APP_GEMINI_API_KEY for chat. |
 
-The backend also accepts `MONGODB_URI` or `REACT_APP_MONGO_URI` as the MongoDB connection string if you prefer those names.
+The backend reads MongoDB from `REACT_APP_MONGODB_URI`, `MONGODB_URI`, or `REACT_APP_MONGO_URI`.
 
 ### Example `.env` (local development)
 
@@ -49,6 +87,8 @@ One document per registered user.
 | `username` | string | Lowercase username |
 | `password` | string | bcrypt hash |
 | `email` | string | Email address (optional) |
+| `firstName` | string | First name (optional) |
+| `lastName` | string | Last name (optional) |
 | `createdAt` | string | ISO timestamp |
 
 #### Collection: `sessions`

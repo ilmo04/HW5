@@ -1,0 +1,214 @@
+.tool-card {
+  margin-top: 0.75rem;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.tool-card-body {
+  padding: 1rem;
+}
+
+.tool-card-title {
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.tool-card-summary {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0 0 0.75rem;
+}
+
+.tool-card-caption {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0.5rem 0 0;
+}
+
+.tool-card-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.tool-card-btn {
+  padding: 0.4rem 0.8rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.tool-card-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.image-card-preview {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  overflow: hidden;
+  border-radius: 10px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.image-card-preview img {
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: contain;
+  display: block;
+}
+
+.video-card .tool-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.video-card-info-top {
+  margin-bottom: 0;
+}
+
+.video-card-embed-wrap {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #000;
+}
+
+.video-card-embed {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.video-card-thumb {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.video-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.8rem;
+}
+
+.video-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.video-card-meta,
+.video-card-stats {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0.25rem 0 0;
+}
+
+.video-cta {
+  margin-top: 0.5rem;
+}
+
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.stats-label {
+  color: rgba(255, 255, 255, 0.6);
+  padding: 0.35rem 0.5rem 0.35rem 0;
+}
+
+.stats-value {
+  color: #fff;
+  text-align: right;
+  padding: 0.35rem 0;
+}
+
+.stats-interpretation {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-style: italic;
+}
+
+.stats-error {
+  color: #fca5a5;
+  font-size: 0.9rem;
+  margin: 0.5rem 0 0;
+}
+
+.chart-card-inner {
+  min-width: 280px;
+}
+
+.chart-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.chart-expand-icon {
+  font-size: 1.1em;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+.list-card {
+  padding: 1rem;
+}
+
+.list-card-items {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  max-height: 320px;
+  overflow-y: auto;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.4;
+}
+
+.list-card-items li {
+  margin-bottom: 0.25rem;
+}
